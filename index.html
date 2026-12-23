@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Post-WWII U.S. Campaign Streamers — SVG Studio · v.1a 12/26</title>
+<meta name="description" content="Post-WWII U.S. campaign and unit citation streamers as editable SVG, with official ribbon patterns and embroidery colors." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0e12'/%3E%3Cpath d='M4 10h20l4 6-4 6H4z' fill='%23d4af37'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+
+  :root {
+    --bg: #0c0e12;
+    --bg-elev: #141820;
+    --bg-panel: #181d27;
+    --bg-input: #0f131a;
+    --border: #262e3d;
+    --border-strong: #3a465c;
+    --text: #e8ecf4;
+    --text-muted: #8b96ab;
+    --accent: #d4af37;
+    --accent-dim: rgba(212, 175, 55, 0.16);
+    --danger: #e05d5d;
+    --ok: #4cc38a;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(12, 14, 18, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #273248, #121721);
+    border: 1px solid var(--accent);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.15);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+  }
+  .search-wrap input {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 13px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+  }
+  .conflict-select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px;
+    max-width: 260px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .conflict-select:focus {
+    border-color: var(--accent);
+  }
+
+  /* Buttons */
+  .btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    border-color: var(--border-strong);
+    background: #202735;
+  }
+  .btn-accent {
+    background: var(--accent-dim);
+    border-color: rgba(212, 175, 55, 0.55);
+    color: #f3d77a;
+  }
+  .btn-accent:hover {
+    background: rgba(212, 175, 55, 0.25);
+    border-color: var(--accent);
+  }
+  .btn-sm {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+
+  /* Main Layout */
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 420px);
+    gap: 20px;
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .app {
+      grid-template-columns: 1fr;
+    }
+    .studio-panel {
+      position: static !important;
+      order: -1;
+    }
+  }
+
+  /* Live Stage + Gallery */
+  .stage-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stage-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .stage-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .stage-canvas {
+    background:
+      radial-gradient(circle at 50% 45%, #1d2330 0%, #0d1016 75%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 28px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    overflow-x: auto;
+  }
+  .stage-canvas svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Gallery */
+  .gallery-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gallery-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .gallery-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .streamer-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+  .streamer-card:hover {
+    border-color: var(--border-strong);
+    background: #171c26;
+  }
+  .streamer-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), var(--shadow);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .card-meta h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .card-meta span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .card-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .card-preview {
+    background: #0e1218;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .card-preview svg {
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    display: block;
+  }
+
+  /* Studio Editor Panel */
+  .studio-panel {
+    position: sticky;
+    top: 78px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 98px);
+    overflow-y: auto;
+  }
+  .studio-panel h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .studio-panel .hint {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .field {
+    margin-bottom: 13px;
+  }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c5cee0;
+    margin-bottom: 5px;
+  }
+  .field label span.val {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .field input[type="text"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  .field input[type="text"]:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+  }
+  .field textarea {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    min-height: 70px;
+    resize: vertical;
+  }
+  .field input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .toggles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 12px 0 14px;
+    padding: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .toggle-row input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .preset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .chip {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .export-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .export-row .btn {
+    justify-content: center;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #1d2432;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+    z-index: 99;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .note {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+
+  /* v.1a 12/26 additions */
+  .version-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: var(--accent-dim);
+    color: #f3d77a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-input);
+  }
+  .seg button {
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--border);
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button:hover { color: var(--text); }
+  .seg button.active {
+    background: var(--accent-dim);
+    color: #f3d77a;
+  }
+  .bg-dark {
+    background: radial-gradient(circle at 50% 45%, #1d2330 0%, #0d1016 75%) !important;
+  }
+  .bg-light {
+    background: #f3efe6 !important;
+    border-color: #d8d1c2 !important;
+  }
+  .bg-checker {
+    background-color: #c9cdd4 !important;
+    background-image:
+      linear-gradient(45deg, #a9aeb8 25%, transparent 25%),
+      linear-gradient(-45deg, #a9aeb8 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #a9aeb8 75%),
+      linear-gradient(-45deg, transparent 75%, #a9aeb8 75%) !important;
+    background-size: 20px 20px !important;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0 !important;
+  }
+  .stage-foot {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .cat-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+  .cat-badge.cat-campaign { border-color: rgba(212,175,55,0.5); color: #e6c96a; }
+  .cat-badge.cat-unit { border-color: rgba(110,160,230,0.55); color: #9cc0f0; }
+  .cat-badge.cat-custom { border-color: rgba(76,195,138,0.55); color: #7fd8ab; }
+  .chip.active {
+    color: #f3d77a;
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .export-row { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .card-preview { transition: background 0.15s; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">★</div>
+    <div>
+      <h1>Post-WWII U.S. Campaign Streamers — SVG Studio <span class="version-badge" id="versionBadge">v.1a 12/26</span></h1>
+      <p>Campaign &amp; unit citation streamers · Official ribbon patterns &amp; embroidery colors · Single-file vector studio</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <select class="conflict-select" id="categorySelect" aria-label="Filter by category">
+      <option value="">All Categories</option>
+      <option value="campaign">Campaign</option>
+      <option value="unit">Unit Citation</option>
+    </select>
+    <select class="conflict-select" id="conflictSelect" aria-label="Select streamer">
+      <option value="">All Streamers</option>
+    </select>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search (e.g. Korea, Tet, Valorous)..." aria-label="Search streamers" />
+    </div>
+    <button class="btn btn-accent" id="addCustomBtn">+ Custom Streamer</button>
+  </div>
+</header>
+
+<main class="app">
+  <!-- Left Column: Live Stage & Gallery -->
+  <section>
+    <div class="stage-card">
+      <div class="stage-head">
+        <div>
+          <h2 class="stage-title" id="stageTitle">Korean Service</h2>
+          <div class="stage-sub" id="stageSub"></div>
+        </div>
+        <div class="card-actions">
+          <div class="seg" id="stageBgToggle" role="group" aria-label="Stage background">
+            <button type="button" data-bg="dark" class="active">Dark</button>
+            <button type="button" data-bg="light">Light</button>
+            <button type="button" data-bg="checker">Checker</button>
+          </div>
+          <button class="btn btn-sm btn-accent" id="stageCopySvg">Copy SVG</button>
+          <button class="btn btn-sm" id="stageDownloadSvg">Download SVG</button>
+          <button class="btn btn-sm" id="stageDownloadPng2">PNG 2x</button>
+          <button class="btn btn-sm" id="stageDownloadPng4">PNG 4x</button>
+        </div>
+      </div>
+      <div class="stage-canvas bg-dark" id="stageCanvas"></div>
+      <div class="stage-foot" id="stageFoot"></div>
+    </div>
+
+    <div class="gallery-head">
+      <h2 id="galleryCount">Streamers</h2>
+      <span style="font-size:12px;color:var(--text-muted)">Click any streamer to load it in the Studio Editor</span>
+    </div>
+    <div class="gallery-list" id="galleryList"></div>
+    <p class="note">Streamer patterns follow the corresponding service/campaign ribbon (MIL-DTL-11589) and the Institute of Heraldry streamer descriptions. Inscriptions are the designated campaign phases; organizational streamers omit dates unless the date is part of the campaign name. Commemorative reference graphics, not official or government documents.</p>
+  </section>
+
+  <!-- Right Column: Studio Editor -->
+  <aside class="studio-panel">
+    <h2>Studio Editor</h2>
+    <p class="hint">Preset-driven controls for quick shadowbox &amp; streamer exports.</p>
+
+    <div class="field">
+      <label for="conflictEditorSelect">Streamer</label>
+      <select id="conflictEditorSelect"></select>
+    </div>
+
+    <div class="field">
+      <label for="inscriptionInput">Inscription Text <span class="val" id="fitInfo"></span></label>
+      <input id="inscriptionInput" type="text" />
+      <div class="preset-chips" id="presetChips"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="fontFamilySelect">Typography Preset</label>
+        <select id="fontFamilySelect">
+          <option value="'Quicksand', 'Nunito', ui-rounded, 'Hiragino Maru Gothic ProN', 'Comfortaa', sans-serif" selected>Quicksand Rounded</option>
+          <option value="'Nunito', 'Quicksand', ui-rounded, 'Trebuchet MS', sans-serif">Nunito Soft Block</option>
+          <option value="'DIN Condensed', 'Roboto Condensed', 'Bahnschrift Condensed', 'Oswald', 'Arial Narrow', 'Liberation Sans Narrow', sans-serif">Military Name Tape</option>
+          <option value="'Arial Black', 'Impact', 'Helvetica Neue', Arial, sans-serif">Heavy Block</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="textPresetSelect">Lettering Color</label>
+        <select id="textPresetSelect">
+          <option value="official" selected>Official Embroidery Color</option>
+          <option value="black-white">Black / White Outline</option>
+          <option value="white-black">White / Black Outline</option>
+          <option value="gold-embossed">Gold Embossed</option>
+          <option value="solid-black">Solid Black</option>
+          <option value="solid-white">Solid White</option>
+          <option value="solid-yellow">Solid Yellow</option>
+          <option value="solid-scarlet">Solid Scarlet</option>
+          <option value="solid-blue">Solid Blue</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="sizePresetSelect">Proportion Preset</label>
+        <select id="sizePresetSelect">
+          <option value="standard" selected>Standard (860×88)</option>
+          <option value="compact">Compact (720×76)</option>
+          <option value="wide">Wide Banner (1060×96)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="grommetEndSelect">Grommet End Style</label>
+        <select id="grommetEndSelect">
+          <option value="square" selected>Square</option>
+          <option value="pointed">Pointed / Pennant</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label class="toggle-row">
+        <span>Brass Grommet Eyelet</span>
+        <input id="grommetToggle" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Silk-Weave &amp; Stitch Texture</span>
+        <input id="silkToggle" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Soft Drop Shadow</span>
+        <input id="shadowToggle" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Auto-Fit Long Inscriptions</span>
+        <input id="autofitToggle" type="checkbox" checked />
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label for="stripesInput">Ribbon Stripes (top-to-bottom <code>#HEX:weight</code>)</label>
+      <textarea id="stripesInput" spellcheck="false"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn btn-sm" id="applyStripesBtn">Apply Stripes</button>
+        <button class="btn btn-sm" id="resetStreamerBtn">Reset Preset</button>
+      </div>
+    </div>
+
+    <div class="export-row">
+      <button class="btn btn-accent" id="editorCopySvg">Copy SVG</button>
+      <button class="btn" id="editorDownloadSvg">Save .SVG</button>
+      <button class="btn" id="editorDownloadPng2">PNG 2x</button>
+      <button class="btn" id="editorDownloadPng4">PNG 4x</button>
+    </div>
+    <p class="note">PNG exports are transparent. Use the stage background toggle to check contrast on light memorial plaques or dark shadowboxes.</p>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+<svg id="measureSvg" width="0" height="0" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;overflow:hidden"><text id="measureText"></text></svg>
+
+<script>
+(() => {
+  const VERSION = "v.1a 12/26";
+  const L = {
+    yellow:  { name: "Yellow",  fill: "#FFD21F" },
+    white:   { name: "White",   fill: "#FFFFFF" },
+    scarlet: { name: "Scarlet", fill: "#C8102E" },
+    blue:    { name: "Blue",    fill: "#003DA5" }
+  };
+  const C = {
+    white: "#FFFFFF", black: "#111111",
+    unBlue: "#6FA3D2", bluebird: "#7BAFD4",
+    oldGloryBlue: "#0A3161", flagBlue: "#003DA5",
+    scarlet: "#BA0C2F", red: "#C8102E",
+    yellow: "#FFCD00", vnYellow: "#F2C21A", gold: "#FFCD00",
+    vnGreen: "#00843D", green: "#1F6B3A", emerald: "#4E8A1F", myrtle: "#1E6B3C",
+    brown: "#73381D", chamois: "#E0B855", swaTan: "#DEB754",
+    irSand: "#B0AA7E", irSky: "#88DBDF", irOrange: "#FF9E1B",
+    pucBlue: "#1F2A7A", nucGreen: "#0B7A3B", mucRed: "#C8102E", jmuaCrimson: "#A50050", jmuaBlue: "#6C9BC3"
+  };
+  const s = (color, w) => ({ color, w });
+
+  const KOREA = [s(C.white, 3), s(C.unBlue, 44), s(C.white, 6), s(C.unBlue, 44), s(C.white, 3)];
+  const VIETNAM = [s(C.vnGreen, 4), s(C.vnYellow, 10), s(C.red, 2), s(C.vnYellow, 5), s(C.red, 2), s(C.vnYellow, 5), s(C.red, 2), s(C.vnYellow, 10), s(C.vnGreen, 4)];
+  const AFEM = [s(C.green, 3), s(C.yellow, 3), s(C.brown, 3), s(C.black, 3), s(C.bluebird, 7), s(C.oldGloryBlue, 2), s(C.white, 2), s(C.scarlet, 2), s(C.bluebird, 7), s(C.black, 3), s(C.brown, 3), s(C.yellow, 3), s(C.green, 3)];
+  const SWA = [s(C.black, 4), s(C.swaTan, 8), s(C.oldGloryBlue, 4), s(C.white, 4), s(C.scarlet, 4), s(C.swaTan, 12), s(C.myrtle, 6), s(C.black, 4), s(C.myrtle, 6), s(C.swaTan, 12), s(C.scarlet, 4), s(C.white, 4), s(C.oldGloryBlue, 4), s(C.swaTan, 8), s(C.black, 4)];
+  const KOSOVO = [s(C.oldGloryBlue, 32), s(C.scarlet, 7), s(C.white, 10), s(C.oldGloryBlue, 7), s(C.scarlet, 32)];
+  const AFGHAN = [s(C.emerald, 5), s(C.scarlet, 12), s(C.black, 8), s(C.white, 14), s(C.scarlet, 2), s(C.white, 2), s(C.oldGloryBlue, 2), s(C.white, 2), s(C.scarlet, 2), s(C.white, 14), s(C.black, 8), s(C.scarlet, 12), s(C.emerald, 5)];
+  const GWOTE = [s(C.bluebird, 5), s(C.oldGloryBlue, 3), s(C.white, 2), s(C.oldGloryBlue, 3), s(C.bluebird, 2), s(C.gold, 2), s(C.bluebird, 2), s(C.scarlet, 6), s(C.bluebird, 2), s(C.gold, 2), s(C.bluebird, 2), s(C.oldGloryBlue, 3), s(C.white, 2), s(C.oldGloryBlue, 3), s(C.bluebird, 5)];
+  const IRAQ = [s(C.scarlet, 5), s(C.white, 2), s(C.green, 1), s(C.white, 2), s(C.black, 5), s(C.chamois, 14), s(C.black, 5), s(C.white, 2), s(C.green, 1), s(C.white, 2), s(C.scarlet, 5)];
+  const IR = [s(C.flagBlue, 8), s(C.irSky, 2), s(C.irSand, 6), s(C.irSky, 1), s(C.irOrange, 10), s(C.irSky, 1), s(C.irSand, 6), s(C.irSky, 2), s(C.flagBlue, 8)];
+  const PUC_ARMY = [s(C.pucBlue, 1)];
+  const PUC_NAVY = [s("#0A1F8F", 6), s("#FFD200", 14), s("#E4002B", 8)];
+  const VUA = [s(C.scarlet, 3), s(C.white, 3), s(C.oldGloryBlue, 3), s(C.white, 3), s(C.oldGloryBlue, 7), s(C.white, 7), s(C.scarlet, 7), s(C.white, 7), s(C.oldGloryBlue, 7), s(C.white, 3), s(C.oldGloryBlue, 3), s(C.white, 3), s(C.scarlet, 3)];
+  const MUC = [s(C.mucRed, 1)];
+  const NUC = [s(C.oldGloryBlue, 4), s(C.gold, 4), s(C.scarlet, 4), s(C.nucGreen, 20), s(C.scarlet, 4), s(C.gold, 4), s(C.oldGloryBlue, 4)];
+  const AFOUA = [s(C.scarlet, 3), s(C.white, 2), s(C.oldGloryBlue, 8), s(C.white, 2), s(C.scarlet, 4), s(C.white, 2), s(C.oldGloryBlue, 8), s(C.white, 2), s(C.scarlet, 3)];
+  const JMUA = [s(C.jmuaBlue, 4), s(C.gold, 4), s(C.jmuaBlue, 6), s(C.white, 4), s(C.jmuaCrimson, 4), s(C.white, 4), s(C.jmuaBlue, 6), s(C.gold, 4), s(C.jmuaBlue, 4)];
+
+  const AFEM_CHIPS = [
+    "ARMED FORCES EXPEDITIONARY",
+    "LEBANON 1958", "TAIWAN STRAITS 1958-1959", "QUEMOY AND MATSU ISLANDS 1958-1963",
+    "VIETNAM 1958-1965", "CONGO 1960-1962", "LAOS 1961-1962", "BERLIN 1961-1963", "CUBA 1962-1963",
+    "CONGO 1964", "DOMINICAN REPUBLIC 1965-1966", "KOREA 1966-1974", "CAMBODIA 1973", "THAILAND 1973",
+    "CAMBODIA 1975", "VIETNAM 1975", "MAYAGUEZ OPERATION 1975", "GRENADA 1983", "LEBANON 1983-1987",
+    "LIBYA-ELDORADO CANYON 1986", "PERSIAN GULF 1987-1990", "PANAMA 1989-1990", "SOMALIA 1992-1995",
+    "HAITI 1994-1995"
+  ];
+
+  const INITIAL_STREAMERS = [
+    { id: "korea", category: "campaign", name: "Korean Service", dates: "1950–1953",
+      subtitle: "Light blue with white center stripe and narrow white edges (UN colors)",
+      inscription: "UN DEFENSIVE 1950", lettering: L.yellow, stripes: KOREA,
+      presets: ["UN DEFENSIVE 1950", "UN OFFENSIVE 1950", "CCF INTERVENTION 1950-1951", "FIRST UN COUNTEROFFENSIVE 1951", "CCF SPRING OFFENSIVE 1951", "UN SUMMER-FALL OFFENSIVE 1951", "SECOND KOREAN WINTER 1951-1952", "KOREA SUMMER-FALL 1952", "THIRD KOREAN WINTER 1952-1953", "KOREA SUMMER 1953"] },
+    { id: "vietnam", category: "campaign", name: "Vietnam Service", dates: "1962–1973",
+      subtitle: "Yellow with three red center stripes and a green stripe on each side",
+      inscription: "VIETNAM COUNTEROFFENSIVE 1965-1966", lettering: L.white, stripes: VIETNAM,
+      presets: ["VIETNAM ADVISORY 1962-1965", "VIETNAM DEFENSE 1965", "VIETNAM COUNTEROFFENSIVE 1965-1966", "VIETNAM COUNTEROFFENSIVE, PHASE II 1966-1967", "VIETNAM COUNTEROFFENSIVE, PHASE III 1967-1968", "TET COUNTEROFFENSIVE 1968", "VIETNAM COUNTEROFFENSIVE, PHASE IV 1968", "VIETNAM COUNTEROFFENSIVE, PHASE V 1968", "VIETNAM COUNTEROFFENSIVE, PHASE VI 1968-1969", "TET 69/COUNTEROFFENSIVE 1969", "VIETNAM SUMMER-FALL 1969", "VIETNAM WINTER-SPRING 1970", "SANCTUARY COUNTEROFFENSIVE 1970", "VIETNAM COUNTEROFFENSIVE, PHASE VII 1970-1971", "CONSOLIDATION I 1971", "CONSOLIDATION II 1971-1972", "VIETNAM CEASE-FIRE 1972-1973"] },
+    { id: "afem", category: "campaign", name: "Armed Forces Expeditionary", dates: "1958–1995",
+      subtitle: "Light blue, center blue/white/red, edges green/yellow/brown/black",
+      inscription: "DOMINICAN REPUBLIC 1965-1966", lettering: L.white, stripes: AFEM, presets: AFEM_CHIPS },
+    { id: "grenada", category: "campaign", name: "Armed Forces Expeditionary — Grenada", dates: "1983",
+      subtitle: "AFEM pattern · Operation Urgent Fury", inscription: "GRENADA 1983", lettering: L.white, stripes: AFEM,
+      presets: ["GRENADA 1983", "URGENT FURY"] },
+    { id: "panama", category: "campaign", name: "Armed Forces Expeditionary — Panama", dates: "1989–1990",
+      subtitle: "AFEM pattern · Operation Just Cause", inscription: "PANAMA 1989-1990", lettering: L.white, stripes: AFEM,
+      presets: ["PANAMA 1989-1990", "JUST CAUSE"] },
+    { id: "somalia", category: "campaign", name: "Armed Forces Expeditionary — Somalia", dates: "1992–1995",
+      subtitle: "AFEM pattern · Operations Restore Hope / Continue Hope", inscription: "SOMALIA 1992-1995", lettering: L.white, stripes: AFEM,
+      presets: ["SOMALIA 1992-1995", "RESTORE HOPE", "CONTINUE HOPE"] },
+    { id: "gulf", category: "campaign", name: "Southwest Asia Service (Gulf War)", dates: "1990–1995",
+      subtitle: "Tan with black border and center stripe, green, red, white & blue",
+      inscription: "DEFENSE OF SAUDI ARABIA 1990-1991", lettering: L.white, stripes: SWA,
+      presets: ["DEFENSE OF SAUDI ARABIA 1990-1991", "LIBERATION AND DEFENSE OF KUWAIT 1991", "SOUTHWEST ASIA CEASE-FIRE 1991-1995"] },
+    { id: "kosovo", category: "campaign", name: "Kosovo Campaign", dates: "1999",
+      subtitle: "Five stripes: blue, red, white, blue, red",
+      inscription: "KOSOVO AIR CAMPAIGN 1999", lettering: L.yellow, stripes: KOSOVO,
+      presets: ["KOSOVO AIR CAMPAIGN 1999", "KOSOVO DEFENSE CAMPAIGN"] },
+    { id: "gwote", category: "campaign", name: "Global War on Terrorism Expeditionary", dates: "2001–Present",
+      subtitle: "Fifteen stripes: bluebird, old glory blue, white, gold & scarlet",
+      inscription: "GLOBAL WAR ON TERRORISM EXPEDITIONARY", lettering: L.yellow, stripes: GWOTE,
+      presets: ["GLOBAL WAR ON TERRORISM EXPEDITIONARY", "ENDURING FREEDOM", "IRAQI FREEDOM", "INHERENT RESOLVE", "FREEDOM'S SENTINEL"] },
+    { id: "afghanistan", category: "campaign", name: "Afghanistan Campaign", dates: "2001–2021",
+      subtitle: "Thirteen stripes: emerald, scarlet, black, white & old glory blue",
+      inscription: "LIBERATION OF AFGHANISTAN", lettering: L.yellow, stripes: AFGHAN,
+      presets: ["LIBERATION OF AFGHANISTAN", "CONSOLIDATION I", "CONSOLIDATION II", "CONSOLIDATION III", "TRANSITION I", "TRANSITION II"] },
+    { id: "iraq", category: "campaign", name: "Iraq Campaign", dates: "2003–2011",
+      subtitle: "Eleven stripes: scarlet, white, green, white, black, chamois center",
+      inscription: "LIBERATION OF IRAQ", lettering: L.scarlet, stripes: IRAQ,
+      presets: ["LIBERATION OF IRAQ", "TRANSITION OF IRAQ", "IRAQI GOVERNANCE", "NATIONAL RESOLUTION", "IRAQI SURGE", "IRAQI SOVEREIGNTY", "NEW DAWN"] },
+    { id: "inherent-resolve", category: "campaign", name: "Inherent Resolve Campaign", dates: "2014–Present",
+      subtitle: "Blue, light blue, tan/sand and orange/flame stripes",
+      inscription: "ABEYANCE 2014-2015", lettering: L.blue, stripes: IR,
+      presets: ["INHERENT RESOLVE", "ABEYANCE 2014-2015", "INTENSIFICATION", "DEFEAT 2017-2020", "NORMALIZE 2020"] },
+    { id: "puc-army", category: "unit", name: "Presidential Unit Citation (Army / Air Force)", dates: "Unit Award",
+      subtitle: "Blue streamer, inscription embroidered in white",
+      inscription: "PRESIDENTIAL UNIT CITATION", lettering: L.white, stripes: PUC_ARMY, presets: ["PRESIDENTIAL UNIT CITATION"] },
+    { id: "puc-navy", category: "unit", name: "Navy Presidential Unit Citation", dates: "Unit Award",
+      subtitle: "Blue, gold and red stripes, inscription embroidered in white",
+      inscription: "PRESIDENTIAL UNIT CITATION", lettering: L.white, stripes: PUC_NAVY, presets: ["PRESIDENTIAL UNIT CITATION"] },
+    { id: "vua", category: "unit", name: "Valorous Unit Award", dates: "Unit Award",
+      subtitle: "Silver Star ribbon pattern, inscription embroidered in yellow",
+      inscription: "VALOROUS UNIT AWARD", lettering: L.yellow, stripes: VUA, presets: ["VALOROUS UNIT AWARD"] },
+    { id: "muc", category: "unit", name: "Meritorious Unit Commendation (Army)", dates: "Unit Award",
+      subtitle: "Red streamer, inscription embroidered in white",
+      inscription: "MERITORIOUS UNIT COMMENDATION", lettering: L.white, stripes: MUC, presets: ["MERITORIOUS UNIT COMMENDATION"] },
+    { id: "nuc", category: "unit", name: "Navy Unit Commendation", dates: "Unit Award",
+      subtitle: "Blue, yellow, red, green center, red, yellow, blue; white inscription",
+      inscription: "NAVY UNIT COMMENDATION", lettering: L.white, stripes: NUC, presets: ["NAVY UNIT COMMENDATION"] },
+    { id: "afoua", category: "unit", name: "Air Force Outstanding Unit Award", dates: "Unit Award",
+      subtitle: "Red, white, blue, white, red center, white, blue, white, red; white inscription",
+      inscription: "AIR FORCE OUTSTANDING UNIT AWARD", lettering: L.white, stripes: AFOUA, presets: ["AIR FORCE OUTSTANDING UNIT AWARD"] },
+    { id: "jmua", category: "unit", name: "Joint Meritorious Unit Award", dates: "Unit Award",
+      subtitle: "Blue, yellow, blue, white, crimson center, white, blue, yellow, blue; yellow inscription",
+      inscription: "JOINT MERITORIOUS UNIT AWARD", lettering: L.yellow, stripes: JMUA, presets: ["JOINT MERITORIOUS UNIT AWARD"] }
+  ];
+
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const streamers = clone(INITIAL_STREAMERS);
+
+  const TEXT_PRESETS = {
+    "black-white": { fill: "#000000", stroke: "#FFFFFF", width: 2.6 },
+    "white-black": { fill: "#FFFFFF", stroke: "#000000", width: 2.6 },
+    "gold-embossed": { fill: "#F2CE5B", stroke: "#3B2905", width: 2.2 },
+    "solid-black": { fill: "#000000", stroke: "#000000", width: 0 },
+    "solid-white": { fill: "#FFFFFF", stroke: "#FFFFFF", width: 0 },
+    "solid-yellow": { fill: L.yellow.fill, stroke: L.yellow.fill, width: 0 },
+    "solid-scarlet": { fill: L.scarlet.fill, stroke: L.scarlet.fill, width: 0 },
+    "solid-blue": { fill: L.blue.fill, stroke: L.blue.fill, width: 0 }
+  };
+
+  const SIZE_PRESETS = {
+    standard: { width: 860, height: 88, cutDepth: 64, fontSize: 26 },
+    compact: { width: 720, height: 76, cutDepth: 52, fontSize: 22 },
+    wide: { width: 1060, height: 96, cutDepth: 76, fontSize: 30 }
+  };
+
+  const studio = {
+    selectedId: streamers[0].id,
+    fontFamily: "'Quicksand', 'Nunito', ui-rounded, 'Hiragino Maru Gothic ProN', 'Comfortaa', sans-serif",
+    fontWeight: "700",
+    letterWidth: 0.94,
+    textPreset: "official",
+    sizePreset: "standard",
+    fontSize: 26,
+    letterSpacing: 0.09,
+    width: 860,
+    height: 88,
+    cutDepth: 64,
+    grommetEnd: "square",
+    grommet: true,
+    silk: true,
+    stitch: true,
+    shadow: true,
+    autofit: true,
+    stageBg: "dark",
+    search: "",
+    conflictFilter: "",
+    categoryFilter: ""
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    categorySelect: $("categorySelect"), conflictSelect: $("conflictSelect"), conflictEditorSelect: $("conflictEditorSelect"),
+    searchInput: $("searchInput"), addCustomBtn: $("addCustomBtn"), stageTitle: $("stageTitle"), stageSub: $("stageSub"),
+    stageFoot: $("stageFoot"), stageCanvas: $("stageCanvas"), stageBgToggle: $("stageBgToggle"),
+    stageCopySvg: $("stageCopySvg"), stageDownloadSvg: $("stageDownloadSvg"), stageDownloadPng2: $("stageDownloadPng2"), stageDownloadPng4: $("stageDownloadPng4"),
+    galleryCount: $("galleryCount"), galleryList: $("galleryList"), inscriptionInput: $("inscriptionInput"), fitInfo: $("fitInfo"),
+    presetChips: $("presetChips"), fontFamilySelect: $("fontFamilySelect"), textPresetSelect: $("textPresetSelect"),
+    sizePresetSelect: $("sizePresetSelect"), grommetEndSelect: $("grommetEndSelect"), grommetToggle: $("grommetToggle"),
+    silkToggle: $("silkToggle"), shadowToggle: $("shadowToggle"), autofitToggle: $("autofitToggle"), stripesInput: $("stripesInput"),
+    applyStripesBtn: $("applyStripesBtn"), resetStreamerBtn: $("resetStreamerBtn"), editorCopySvg: $("editorCopySvg"),
+    editorDownloadSvg: $("editorDownloadSvg"), editorDownloadPng2: $("editorDownloadPng2"), editorDownloadPng4: $("editorDownloadPng4"),
+    toast: $("toast"), measureText: $("measureText"), versionBadge: $("versionBadge")
+  };
+
+  function escapeXml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2000);
+  }
+
+  function getSelected() {
+    return streamers.find(x => x.id === studio.selectedId) || streamers[0];
+  }
+
+  function categoryLabel(c) {
+    return c === "unit" ? "Unit Citation" : c === "custom" ? "Custom" : "Campaign";
+  }
+
+  function inCategory(item, cat) {
+    if (!cat) return true;
+    if (cat === "campaign") return item.category === "campaign" || item.category === "custom";
+    return item.category === cat;
+  }
+
+  function letteringFor(item) {
+    if (studio.textPreset === "official") {
+      const lt = item.lettering || L.white;
+      return { fill: lt.fill, stroke: lt.fill, width: 0 };
+    }
+    const p = TEXT_PRESETS[studio.textPreset] || TEXT_PRESETS["solid-white"];
+    return { fill: p.fill, stroke: p.stroke, width: p.width };
+  }
+
+  function measureTextWidth(text, fontSize) {
+    const t = els.measureText;
+    t.setAttribute("font-family", studio.fontFamily);
+    t.setAttribute("font-weight", studio.fontWeight);
+    t.setAttribute("font-size", String(fontSize));
+    t.setAttribute("letter-spacing", studio.letterSpacing + "em");
+    t.textContent = text;
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (_) { w = 0; }
+    if (!w) w = text.length * fontSize * 0.62;
+    return w * studio.letterWidth;
+  }
+
+  let uid = 0;
+
+  function buildStreamerSVG(item, opts = {}) {
+    const w = opts.width || studio.width;
+    const h = opts.height || studio.height;
+    const cut = Math.min(opts.cutDepth != null ? opts.cutDepth : studio.cutDepth, w * 0.25);
+    const pointDepth = studio.grommetEnd === "pointed" ? Math.min(34, h * 0.42) : 0;
+    const padX = pointDepth + 6;
+    const totalW = w + padX + 12;
+    const totalH = h + 20;
+    const y0 = 10;
+    const x0 = padX;
+    const x1 = x0 + w;
+    const midY = y0 + h / 2;
+
+    const outline = studio.grommetEnd === "pointed"
+      ? `M ${x0 - pointDepth} ${midY} L ${x0} ${y0} L ${x1} ${y0} L ${x1 - cut} ${midY} L ${x1} ${y0 + h} L ${x0} ${y0 + h} Z`
+      : `M ${x0} ${y0} L ${x1} ${y0} L ${x1 - cut} ${midY} L ${x1} ${y0 + h} L ${x0} ${y0 + h} Z`;
+
+    const clipId = `clip-${String(item.id).replace(/[^a-zA-Z0-9_-]/g, "")}-${(++uid).toString(36)}`;
+    const stripes = item.stripes && item.stripes.length ? item.stripes : [{ color: "#4E8FC7", w: 1 }];
+    const totalWeight = stripes.reduce((acc, st) => acc + (Number(st.w) || 1), 0);
+
+    let cursorY = y0;
+    const stripeRects = stripes.map((st) => {
+      const sh = (h * (Number(st.w) || 1)) / totalWeight;
+      const rect = `<rect x="${(x0 - pointDepth - 2).toFixed(2)}" y="${cursorY.toFixed(2)}" width="${(w + pointDepth + 6).toFixed(2)}" height="${(sh + 0.6).toFixed(2)}" fill="${escapeXml(st.color)}" />`;
+      cursorY += sh;
+      return rect;
+    }).join("\n          ");
+
+    const grommetX = x0 + (studio.grommetEnd === "pointed" ? 4 : 18);
+    const grommetSvg = studio.grommet ? `
+      <g transform="translate(${grommetX.toFixed(1)}, ${midY.toFixed(1)})">
+        <circle r="10.5" fill="#8C6D1F" stroke="#3B2B06" stroke-width="1.5" />
+        <circle r="8.2" fill="#D4AF37" stroke="#FFF2B2" stroke-width="0.9" />
+        <circle r="4.6" fill="#0E1218" stroke="#5E4710" stroke-width="1.2" />
+      </g>` : "";
+
+    const silkSvg = studio.silk ? `
+      <g clip-path="url(#${clipId})" opacity="0.22" pointer-events="none">
+        <rect x="${x0 - pointDepth}" y="${y0}" width="${w + pointDepth}" height="${h}" fill="url(#silkGrad-${clipId})" />
+      </g>` : "";
+
+    const stitchSvg = studio.stitch ? `
+      <g clip-path="url(#${clipId})" opacity="0.35" pointer-events="none">
+        <line x1="${x0 - pointDepth + 4}" y1="${y0 + 3}" x2="${x1 - 6}" y2="${y0 + 3}" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 3" />
+        <line x1="${x0 - pointDepth + 4}" y1="${y0 + h - 3}" x2="${x1 - 6}" y2="${y0 + h - 3}" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 3" />
+      </g>` : "";
+
+    const shadowFilter = studio.shadow
+      ? `<filter id="shadow-${clipId}" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.55" /></filter>`
+      : "";
+
+    // Text area: between grommet and the swallowtail notch
+    const leftBound = studio.grommet ? grommetX + 20 * (h / studio.height) + 4 : x0 + 14;
+    const rightBound = (x1 - cut) - 10;
+    const avail = Math.max(40, rightBound - leftBound);
+    const textX = (leftBound + rightBound) / 2;
+
+    const label = String(item.inscription || "").toUpperCase();
+    const baseSize = opts.fontSize || studio.fontSize;
+    let fontSize = baseSize;
+    const measured = measureTextWidth(label, baseSize);
+    if (studio.autofit && measured > avail) {
+      fontSize = Math.max(baseSize * 0.3, baseSize * (avail / measured) * 0.985);
+    }
+    const fitted = fontSize < baseSize - 0.01;
+    if (opts.report) { opts.report.fitted = fitted; opts.report.fontSize = fontSize; opts.report.baseSize = baseSize; opts.report.avail = avail; opts.report.measured = measured; }
+
+    const lt = letteringFor(item);
+    const strokeAttr = lt.width > 0
+      ? ` stroke="${escapeXml(lt.stroke)}" stroke-width="${(lt.width * (fontSize / studio.fontSize)).toFixed(2)}" paint-order="stroke fill" stroke-linejoin="round" stroke-linecap="round"`
+      : "";
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW.toFixed(0)} ${totalH.toFixed(0)}" width="${totalW.toFixed(0)}" height="${totalH.toFixed(0)}" role="img" aria-label="${escapeXml(item.name)} streamer" data-streamer="${escapeXml(item.id)}" data-fitted="${fitted ? "1" : "0"}">
+      <defs>
+        ${shadowFilter}
+        <clipPath id="${clipId}">
+          <path d="${outline}" />
+        </clipPath>
+        <linearGradient id="silkGrad-${clipId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+          <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.08" />
+          <stop offset="55%" stop-color="#000000" stop-opacity="0.18" />
+          <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.35" />
+        </linearGradient>
+      </defs>
+      <g ${studio.shadow ? `filter="url(#shadow-${clipId})"` : ""}>
+        <g clip-path="url(#${clipId})">
+          ${stripeRects}
+        </g>
+        ${silkSvg}
+        ${stitchSvg}
+        <path d="${outline}" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="1.2" />
+        ${grommetSvg}
+        <text class="inscription" x="${textX.toFixed(1)}" y="${midY.toFixed(1)}" dy="0.35em" text-anchor="middle" fill="${escapeXml(lt.fill)}"${strokeAttr} font-family="${escapeXml(studio.fontFamily)}" font-weight="${escapeXml(studio.fontWeight)}" font-size="${fontSize.toFixed(2)}" letter-spacing="${studio.letterSpacing}em" transform="translate(${textX.toFixed(1)}, ${midY.toFixed(1)}) scale(${studio.letterWidth}, 1) translate(${(-textX).toFixed(1)}, ${(-midY).toFixed(1)})">${escapeXml(label)}</text>
+      </g>
+    </svg>`;
+  }
+
+  function renderStage() {
+    const item = getSelected();
+    els.stageTitle.textContent = item.name;
+    els.stageSub.textContent = `${categoryLabel(item.category)} · ${item.dates} · ${item.subtitle}`;
+    const report = {};
+    els.stageCanvas.innerHTML = buildStreamerSVG(item, { report });
+    els.stageFoot.textContent = `Lettering: ${studio.textPreset === "official" ? "official " + (item.lettering || L.white).name.toLowerCase() + " embroidery" : "custom contrast preset"} · ${report.fitted ? "auto-fit to " + report.fontSize.toFixed(1) + " px" : "full-size inscription"}`;
+    els.fitInfo.textContent = report.fitted ? `auto-fit ${Math.round((report.fontSize / report.baseSize) * 100)}%` : "";
+  }
+
+  function renderEditor() {
+    const item = getSelected();
+    els.conflictEditorSelect.value = item.id;
+    els.inscriptionInput.value = item.inscription;
+    els.fontFamilySelect.value = studio.fontFamily;
+    els.textPresetSelect.value = studio.textPreset;
+    els.sizePresetSelect.value = studio.sizePreset;
+    els.grommetEndSelect.value = studio.grommetEnd;
+    els.grommetToggle.checked = studio.grommet;
+    els.silkToggle.checked = studio.silk;
+    els.shadowToggle.checked = studio.shadow;
+    els.autofitToggle.checked = studio.autofit;
+    els.stripesInput.value = item.stripes.map(st => `${st.color}:${st.w}`).join("\n");
+
+    els.presetChips.innerHTML = "";
+    (item.presets || [item.inscription]).forEach(preset => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (preset === item.inscription ? " active" : "");
+      btn.textContent = preset;
+      btn.addEventListener("click", () => {
+        item.inscription = preset;
+        els.inscriptionInput.value = preset;
+        renderStage();
+        renderEditor();
+        renderGallery();
+      });
+      els.presetChips.appendChild(btn);
+    });
+  }
+
+  function matchesSearch(item, q) {
+    if (!q) return true;
+    const hay = [item.name, item.dates, item.inscription, item.subtitle, categoryLabel(item.category), ...(item.presets || [])].join(" ").toLowerCase();
+    return hay.includes(q);
+  }
+
+  function visibleStreamers() {
+    const q = studio.search.trim().toLowerCase();
+    return streamers.filter(item =>
+      inCategory(item, studio.categoryFilter) &&
+      (!studio.conflictFilter || item.id === studio.conflictFilter) &&
+      matchesSearch(item, q)
+    );
+  }
+
+  function renderGallery() {
+    const filtered = visibleStreamers();
+    const nUnit = filtered.filter(x => x.category === "unit").length;
+    const nCamp = filtered.length - nUnit;
+    els.galleryCount.textContent = `Streamers (${filtered.length}) · ${nCamp} campaign/custom · ${nUnit} unit citation`;
+    els.galleryList.innerHTML = "";
+
+    if (!filtered.length) {
+      const empty = document.createElement("p");
+      empty.className = "note";
+      empty.textContent = "No streamers match the current filters.";
+      els.galleryList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement("article");
+      card.className = `streamer-card ${item.id === studio.selectedId ? "active" : ""}`;
+      card.dataset.id = item.id;
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-meta">
+            <h3>${escapeXml(item.name)} <span class="cat-badge cat-${escapeXml(item.category)}">${escapeXml(categoryLabel(item.category))}</span></h3>
+            <span>${escapeXml(item.dates)} · ${escapeXml(item.subtitle)} · Lettering: ${escapeXml((item.lettering || L.white).name)}</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-sm copy-btn" type="button">Copy SVG</button>
+            <button class="btn btn-sm dl-btn" type="button">SVG</button>
+            <button class="btn btn-sm png-btn" type="button">PNG 4x</button>
+          </div>
+        </div>
+        <div class="card-preview bg-${studio.stageBg}">${buildStreamerSVG(item, { width: 760, height: 66, cutDepth: 52, fontSize: studio.fontSize * (66 / studio.height) })}</div>
+      `;
+      card.addEventListener("click", () => {
+        studio.selectedId = item.id;
+        renderStage();
+        renderEditor();
+        renderGallery();
+      });
+      card.querySelector(".copy-btn").addEventListener("click", (e) => { e.stopPropagation(); copySvg(item); });
+      card.querySelector(".dl-btn").addEventListener("click", (e) => { e.stopPropagation(); downloadSvg(item); });
+      card.querySelector(".png-btn").addEventListener("click", (e) => { e.stopPropagation(); downloadPng(item, 4); });
+      els.galleryList.appendChild(card);
+    });
+  }
+
+  function populateConflictDropdowns() {
+    const pool = streamers.filter(item => inCategory(item, studio.categoryFilter));
+    const prevHeader = studio.conflictFilter;
+    els.conflictSelect.innerHTML = `<option value="">All Streamers (${pool.length})</option>`;
+    const groups = [["campaign", "Campaign Streamers"], ["custom", "Custom"], ["unit", "Unit Citation Streamers"]];
+    groups.forEach(([cat, label]) => {
+      const items = pool.filter(x => x.category === cat);
+      if (!items.length) return;
+      const og = document.createElement("optgroup");
+      og.label = label;
+      items.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = `${item.name} (${item.dates})`;
+        og.appendChild(opt);
+      });
+      els.conflictSelect.appendChild(og);
+    });
+    studio.conflictFilter = pool.some(x => x.id === prevHeader) ? prevHeader : "";
+    els.conflictSelect.value = studio.conflictFilter;
+
+    els.conflictEditorSelect.innerHTML = "";
+    groups.forEach(([cat, label]) => {
+      const items = streamers.filter(x => x.category === cat);
+      if (!items.length) return;
+      const og = document.createElement("optgroup");
+      og.label = label;
+      items.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = `${item.name} (${item.dates})`;
+        og.appendChild(opt);
+      });
+      els.conflictEditorSelect.appendChild(og);
+    });
+    els.conflictEditorSelect.value = studio.selectedId;
+  }
+
+  function setStageBg(bg) {
+    studio.stageBg = bg;
+    els.stageCanvas.classList.remove("bg-dark", "bg-light", "bg-checker");
+    els.stageCanvas.classList.add(`bg-${bg}`);
+    els.stageBgToggle.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.bg === bg));
+    renderGallery();
+  }
+
+  function parseStripes(text) {
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const parsed = [];
+    for (const line of lines) {
+      const [rawColor, rawW] = line.split(":");
+      const color = (rawColor || "").trim();
+      const w = parseFloat(rawW);
+      if (/^#[0-9a-fA-F]{3,8}$/.test(color)) {
+        parsed.push({ color, w: Number.isFinite(w) && w > 0 ? w : 10 });
+      }
+    }
+    return parsed;
+  }
+
+  function copySvg(item) {
+    const svg = buildStreamerSVG(item);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(svg).then(() => showToast("SVG copied to clipboard")).catch(() => fallbackCopy(svg));
+    } else {
+      fallbackCopy(svg);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("SVG copied to clipboard"); } catch (_) { showToast("Copy failed"); }
+    document.body.removeChild(ta);
+  }
+
+  function triggerDownload(url, filename) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function downloadSvg(item) {
+    const svg = buildStreamerSVG(item);
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, `${item.id}-streamer.svg`);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Saved ${item.id}-streamer.svg`);
+  }
+
+  // Transparent PNG export at 2x or 4x
+  function downloadPng(item, scale = 2) {
+    const svg = buildStreamerSVG(item);
+    const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+    const root = doc.documentElement;
+    const vb = (root.getAttribute("viewBox") || "0 0 878 108").split(/\s+/).map(Number);
+    const baseW = vb[2] || 878;
+    const baseH = vb[3] || 108;
+    const standalone = new XMLSerializer().serializeToString(root);
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([standalone], { type: "image/svg+xml;charset=utf-8" }));
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(baseW * scale);
+      canvas.height = Math.round(baseH * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        URL.revokeObjectURL(url);
+        if (!blob) { showToast("PNG export failed"); return; }
+        const pngUrl = URL.createObjectURL(blob);
+        triggerDownload(pngUrl, `${item.id}-streamer-${scale}x.png`);
+        setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+        showToast(`Saved ${item.id}-streamer-${scale}x.png (${canvas.width}×${canvas.height}, transparent)`);
+      }, "image/png");
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); showToast("PNG export failed"); };
+    img.src = url;
+  }
+
+  els.categorySelect.addEventListener("change", (e) => {
+    studio.categoryFilter = e.target.value;
+    populateConflictDropdowns();
+    const vis = visibleStreamers();
+    if (vis.length && !vis.some(x => x.id === studio.selectedId)) {
+      studio.selectedId = vis[0].id;
+      renderStage();
+      renderEditor();
+    }
+    renderGallery();
+  });
+
+  els.conflictSelect.addEventListener("change", (e) => {
+    studio.conflictFilter = e.target.value;
+    if (studio.conflictFilter) {
+      studio.selectedId = studio.conflictFilter;
+      renderStage();
+      renderEditor();
+    }
+    renderGallery();
+  });
+
+  els.conflictEditorSelect.addEventListener("change", (e) => {
+    studio.selectedId = e.target.value;
+    renderStage();
+    renderEditor();
+    renderGallery();
+  });
+
+  els.searchInput.addEventListener("input", (e) => { studio.search = e.target.value; renderGallery(); });
+
+  els.stageBgToggle.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-bg]");
+    if (btn) setStageBg(btn.dataset.bg);
+  });
+
+  els.inscriptionInput.addEventListener("input", (e) => {
+    getSelected().inscription = e.target.value;
+    renderStage();
+    renderGallery();
+  });
+
+  els.fontFamilySelect.addEventListener("change", (e) => { studio.fontFamily = e.target.value; renderStage(); renderGallery(); });
+  els.textPresetSelect.addEventListener("change", (e) => { studio.textPreset = e.target.value; renderStage(); renderGallery(); });
+
+  els.sizePresetSelect.addEventListener("change", (e) => {
+    const key = e.target.value;
+    const preset = SIZE_PRESETS[key] || SIZE_PRESETS.standard;
+    studio.sizePreset = key;
+    studio.width = preset.width;
+    studio.height = preset.height;
+    studio.cutDepth = preset.cutDepth;
+    studio.fontSize = preset.fontSize;
+    renderStage();
+    renderGallery();
+  });
+
+  els.grommetEndSelect.addEventListener("change", (e) => { studio.grommetEnd = e.target.value; renderStage(); renderGallery(); });
+  els.grommetToggle.addEventListener("change", (e) => { studio.grommet = e.target.checked; renderStage(); renderGallery(); });
+  els.silkToggle.addEventListener("change", (e) => { studio.silk = e.target.checked; studio.stitch = e.target.checked; renderStage(); renderGallery(); });
+  els.shadowToggle.addEventListener("change", (e) => { studio.shadow = e.target.checked; renderStage(); renderGallery(); });
+  els.autofitToggle.addEventListener("change", (e) => { studio.autofit = e.target.checked; renderStage(); renderGallery(); });
+
+  els.applyStripesBtn.addEventListener("click", () => {
+    const parsed = parseStripes(els.stripesInput.value);
+    if (!parsed.length) { showToast("No valid stripes found (use #HEX:weight)"); return; }
+    getSelected().stripes = parsed;
+    renderStage();
+    renderGallery();
+    showToast("Stripes updated");
+  });
+
+  els.resetStreamerBtn.addEventListener("click", () => {
+    const current = getSelected();
+    const orig = INITIAL_STREAMERS.find(x => x.id === current.id);
+    if (!orig) { showToast("Custom streamers have no preset"); return; }
+    const idx = streamers.findIndex(x => x.id === current.id);
+    streamers[idx] = clone(orig);
+    renderStage();
+    renderEditor();
+    renderGallery();
+    showToast("Reset to default preset");
+  });
+
+  els.addCustomBtn.addEventListener("click", () => {
+    const id = `custom-${Date.now()}`;
+    const item = {
+      id, category: "custom", name: "Custom Streamer", dates: "Custom", subtitle: "User-defined ribbon bands",
+      inscription: "CUSTOM STREAMER", lettering: L.white,
+      stripes: [ { color: "#1B365D", w: 20 }, { color: "#D4AF37", w: 12 }, { color: "#8B1E24", w: 36 }, { color: "#D4AF37", w: 12 }, { color: "#1B365D", w: 20 } ],
+      presets: ["CUSTOM STREAMER", "TASK FORCE", "SPECIAL OPERATIONS"]
+    };
+    streamers.unshift(item);
+    studio.selectedId = item.id;
+    studio.categoryFilter = "";
+    els.categorySelect.value = "";
+    studio.conflictFilter = "";
+    populateConflictDropdowns();
+    renderStage();
+    renderEditor();
+    renderGallery();
+    showToast(`Added ${item.name}`);
+  });
+
+  els.stageCopySvg.addEventListener("click", () => copySvg(getSelected()));
+  els.editorCopySvg.addEventListener("click", () => copySvg(getSelected()));
+  els.stageDownloadSvg.addEventListener("click", () => downloadSvg(getSelected()));
+  els.editorDownloadSvg.addEventListener("click", () => downloadSvg(getSelected()));
+  els.stageDownloadPng2.addEventListener("click", () => downloadPng(getSelected(), 2));
+  els.editorDownloadPng2.addEventListener("click", () => downloadPng(getSelected(), 2));
+  els.stageDownloadPng4.addEventListener("click", () => downloadPng(getSelected(), 4));
+  els.editorDownloadPng4.addEventListener("click", () => downloadPng(getSelected(), 4));
+
+  window.StreamerStudio = {
+    version: VERSION,
+    list: () => streamers.map(x => ({ id: x.id, category: x.category, name: x.name, stripes: x.stripes.map(st => st.color), lettering: (x.lettering || L.white).name })),
+    build: (id, opts) => buildStreamerSVG(streamers.find(x => x.id === id) || getSelected(), opts || {}),
+    select: (id) => { studio.selectedId = id; renderStage(); renderEditor(); renderGallery(); },
+    setInscription: (text) => { getSelected().inscription = text; renderStage(); renderEditor(); renderGallery(); },
+    png: downloadPng
+  };
+
+  els.versionBadge.textContent = VERSION;
+  populateConflictDropdowns();
+  renderStage();
+  renderEditor();
+  renderGallery();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { renderStage(); renderGallery(); });
+  }
+})();
+</script>
+</body>
+</html>
